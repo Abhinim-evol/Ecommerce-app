@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { font-family: -apple-system, Arial, sans-serif; margin: 0; background: #f7f7f8; color: #222; }
+.navbar { display: flex; justify-content: space-between; padding: 16px 32px; background: #1a1a2e; }
+.navbar .brand { color: #fff; font-weight: 700; font-size: 20px; text-decoration: none; }
+.navbar a { color: #ccc; text-decoration: none; }
+.container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+.flash { background: #dff0d8; padding: 12px; border-radius: 6px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+.card img { width: 100%; height: 160px; object-fit: cover; border-radius: 6px; }
+.no-image { width: 100%; height: 160px; background: #eee; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #999; }
+.price { font-weight: 700; color: #16a34a; }
+.product-detail img { max-width: 400px; border-radius: 8px; }
+form label { display: block; margin: 10px 0; }
+form input, form textarea { width: 100%; padding: 8px; margin-top: 4px; }
+button { margin-top: 12px; padding: 10px 20px; background: #1a1a2e; color: #fff; border: none; border-radius: 6px; cursor: pointer; }

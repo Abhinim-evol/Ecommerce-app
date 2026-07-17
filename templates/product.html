@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - ShopEasy{% endblock %}
+{% block content %}
+  <a href="{{ url_for('index') }}">&larr; Back</a>
+  <div class="product-detail">
+    {% if product.image_url() %}
+      <img src="{{ product.image_url() }}" alt="{{ product.name }}">
+    {% endif %}
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.description }}</p>
+    <p class="price">Rs. {{ "%.2f"|format(product.price) }}</p>
+    <p class="stock">{{ product.stock }} in stock</p>
+
+    {% if product.stock > 0 %}
+    <form method="POST" action="{{ url_for('place_order', product_id=product.id) }}">
+      <label>Quantity: <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"></label>
+      <label>Name: <input type="text" name="name" required></label>
+      <label>Email: <input type="email" name="email" required></label>
+      <button type="submit">Place Order</button>
+    </form>
+    {% else %}
+      <p><strong>Out of stock</strong></p>
+    {% endif %}
+  </div>
+{% endblock %}
